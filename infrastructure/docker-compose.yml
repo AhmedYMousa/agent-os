@@ -1,14 +1,14 @@
 services:
-  database:
+  db:
     image: postgres:16
     ports:
       - 5432:5432
     environment:
       POSTGRES_PASSWORD: secret
-      POSTGRES_USER: admin
-      POSTGRES_DB: agent-os
+      POSTGRES_USER: postgres
+      POSTGRES_DB: agent_os
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - agent_os_postgres:/var/lib/postgresql/data
 
 volumes:
-  postgres_data:
+  agent_os_postgres:
