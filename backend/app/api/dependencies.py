@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from app.database.db import get_db
 from app.repositories.task_repository import TaskRepository
 from app.repositories.user_repository import UserRepository
+from app.services.task_service import TaskService
 
 DbSession = Annotated[Session, Depends(get_db)]
 
@@ -19,5 +20,12 @@ def get_user_repository(session: DbSession) -> UserRepository:
 
 
 # Ready for DI
-TaskRepo = Annotated[TaskRepository, Depends(get_task_repository)]
-UserRepo = Annotated[UserRepository, Depends(get_user_repository)]
+TaskRepositoryDep = Annotated[TaskRepository, Depends(get_task_repository)]
+UserRepositoryDep = Annotated[UserRepository, Depends(get_user_repository)]
+
+
+def get_task_service(repo: TaskRepositoryDep) -> TaskService:
+    return TaskService(repo)
+
+
+TaskServiceDep = Annotated[TaskService, Depends(get_task_service)]

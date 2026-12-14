@@ -1,9 +1,10 @@
 from datetime import UTC, datetime
 
-from sqlalchemy import DateTime, String, ForeignKey
-
+from sqlalchemy import DateTime, ForeignKey, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from enum import Enum
+from app.models.agent import Agent
 from app.models.base import Base
-from sqlalchemy.orm import Mapped, mapped_column
 
 
 class TaskExecution(Base):
@@ -14,5 +15,15 @@ class TaskExecution(Base):
     started_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
-    completed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
-    error_message: Mapped[str] = mapped_column(String)
+    completed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=True)
+    error_message: Mapped[str] = mapped_column(String, nullable=True)
+    agent_id: Mapped[int] = mapped_column(ForeignKey("agents.id"))
+    agent: Mapped[Agent] = relationship()
+
+
+class ExecutionStatus(str, Enum):
+    PENDING = "pending"
+    RUNNING = "running"
+    COMPLETED = "completed"
+    FAILED = "failed"

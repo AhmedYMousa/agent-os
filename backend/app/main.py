@@ -4,7 +4,6 @@ from fastapi import FastAPI
 
 from app.api.routes import tasks
 from app.database.db import engine
-from app.api.dependencies import UserRepo
 
 
 @asynccontextmanager
@@ -22,9 +21,3 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
-
-
-@app.get("/")
-def home(user: UserRepo):
-    user.create_user("Admin@example.com")
-    return ""
